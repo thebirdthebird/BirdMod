@@ -48,6 +48,15 @@ public class CounterPower() : BirdModPower
             await ritual.Called(choiceContext);
         }
         */
-        await PowerCmd.Remove((PowerModel)this);
+        var callablePowers = Applier?.Powers.OfType<CounterCallablePower>().ToList();
+        if (callablePowers != null) foreach(var p in callablePowers) { await p.YouGotCalled(choiceContext, this.Amount, this.Owner); }
+        if (Owner.HasPower<BracingPower>())
+        {
+            await PowerCmd.Decrement(Owner.GetPower<BracingPower>()!);
+        }
+        else
+        {
+            await PowerCmd.Remove((PowerModel)this);
+        }
     }
 }

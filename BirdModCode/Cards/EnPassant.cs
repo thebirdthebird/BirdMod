@@ -17,6 +17,10 @@ public class EnPassant() : BirdModCard(1,
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new PowerVar<EnPassantPower>(1m)
     ];
+    
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [
+        CardKeyword.Retain
+    ];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => IsInCombat
         ?

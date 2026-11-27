@@ -141,5 +141,9 @@
 
   "BIRDMOD-GIANT_TOPPLER_POWER.description": "After [gold]Staggering[/gold] is triggered, apply [gold]Weak[/gold] and [gold]Vulnerable[/gold].",
   "BIRDMOD-GIANT_TOPPLER_POWER.smartDescription": "After [gold]Staggering[/gold] is triggered, apply [blue]{Amount}[/blue] [gold]Weak[/gold] and [gold]Vulnerable[/gold].",
-  "BIRDMOD-GIANT_TOPPLER_POWER.title": "Giant Toppler"
+  "BIRDMOD-GIANT_TOPPLER_POWER.title": "Giant Toppler",
+
+  "BIRDMOD-BRACING_POWER.description": "The next time [gold]Counter[/gold] is triggered, it isn't lost.",
+  "BIRDMOD-BRACING_POWER.smartDescription": "The next {Amount:plural:time|[blue]{}[/blue] times} [gold]Counter[/gold] is triggered, it isn't lost.",
+  "BIRDMOD-BRACING_POWER.title": "Bracing"
 }

@@ -17,17 +17,20 @@ public class Shove() : BirdModCard(1,
     TargetType.AnyEnemy)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new PowerVar<StaggeringPower>(14m),
-        new IntVar("StaggeringHits", 3m)
+        new PowerVar<WeakPower>(2m),
+        new PowerVar<StaggeringPower>(8m),
+        new IntVar("StaggeringHits", 4m)
     ];
     
     protected override IEnumerable<IHoverTip> ExtraHoverTips => IsInCombat
         ?
         [
+            HoverTipFactory.FromPower<WeakPower>(),
             HoverTipFactory.FromPower<StaggeringPower>()
         ] :
     [
         new HoverTip(new LocString("cards", "BIRDMOD-SHOVE.flavor")),
+        HoverTipFactory.FromPower<WeakPower>(),
         HoverTipFactory.FromPower<StaggeringPower>()
     ];
 
@@ -38,6 +41,7 @@ public class Shove() : BirdModCard(1,
         if (play != null)
             if (play.Target == null)
                 return;
+        await PowerCmd.Apply<WeakPower>(choiceContext, play?.Target == null ? oc.CombatState.GetOpponentsOf(oc) : [play.Target], this.DynamicVars["WeakPower"].BaseValue, oc, this, false);
         var staggering = await PowerCmd.Apply<StaggeringPower>(choiceContext, play?.Target == null ? oc.CombatState.GetOpponentsOf(oc) : [play.Target], this.DynamicVars["StaggeringPower"].BaseValue, oc, this, false);
         foreach (var pain in staggering)
         {
@@ -47,6 +51,7 @@ public class Shove() : BirdModCard(1,
 
     protected override void OnUpgrade()
     {
-        base.DynamicVars["StaggeringPower"].UpgradeValueBy(6m);
+        base.DynamicVars["WeakPower"].UpgradeValueBy(1m);
+        base.DynamicVars["StaggeringPower"].UpgradeValueBy(5m);
     }
 }

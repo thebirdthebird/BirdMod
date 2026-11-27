@@ -14,22 +14,28 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace BirdMod.BirdModCode.Cards;
 
-public class Zoom() : BirdModCard(0, CardType.Attack,
+public class Zoom() : BirdModCard(1, CardType.Attack,
     CardRarity.Common, TargetType.AnyEnemy)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(4, ValueProp.Move),
-        new PowerVar<DexterityPower>(1m)
+        new DamageVar(9, ValueProp.Move),
+        new PowerVar<BracingPower>(1m)
     ];
     
     protected override IEnumerable<IHoverTip> ExtraHoverTips => IsInCombat 
         ?
         [
-            HoverTipFactory.FromPower<DexterityPower>()
+            // HoverTipFactory.FromPower<DexterityPower>()
+            HoverTipFactory.FromPower<CounterPower>()
         ] :
     [
         new HoverTip(new LocString("cards", "BIRDMOD-ZOOM.flavor")),
-        HoverTipFactory.FromPower<DexterityPower>()
+        // HoverTipFactory.FromPower<DexterityPower>()
+        HoverTipFactory.FromPower<CounterPower>()
+    ];
+    
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [
+        CardKeyword.Exhaust
     ];
 
     public override async Task SuperPlay(
@@ -43,13 +49,14 @@ public class Zoom() : BirdModCard(0, CardType.Attack,
                 .WithHitFx("vfx/vfx_attack_slash")
                 .HelpTheCmd(oc, play, this, Owner)
                 .Execute(choiceContext);
-        await PowerCmd.Apply<ZoomPower>(choiceContext, oc, base.DynamicVars["DexterityPower"].BaseValue, oc, this);
+        // await PowerCmd.Apply<ZoomPower>(choiceContext, oc, base.DynamicVars["DexterityPower"].BaseValue, oc, this);
+        await PowerCmd.Apply<BracingPower>(choiceContext, oc, base.DynamicVars["BracingPower"].BaseValue, oc, this);
 
     }
 
     protected override void OnUpgrade()
     {
-        base.DynamicVars.Damage.UpgradeValueBy(2m);
-        base.DynamicVars["DexterityPower"].UpgradeValueBy(1m);
+        base.DynamicVars.Damage.UpgradeValueBy(1m);
+        this.RemoveKeyword(CardKeyword.Exhaust);
     }
 }

@@ -7,7 +7,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace BirdMod.BirdModCode.Powers;
 
-public class TailwindPower() : CallablePower
+public class TailwindPower() : StaggeringCallablePower
 {
     public override PowerType Type =>
         PowerType.Buff;

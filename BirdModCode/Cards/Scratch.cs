@@ -24,7 +24,7 @@ public class Scratch() : BirdModCard(2,
     
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new DamageVar(4, ValueProp.Move),
-        new RepeatVar(3),
+        new HitCountVar(3),
         new PowerVar<CounterPower>(4m)
     ];
     
@@ -45,7 +45,7 @@ public class Scratch() : BirdModCard(2,
         await DamageCmd.Attack(this.DynamicVars.Damage.BaseValue)
             .WithHitFx("vfx/vfx_scratch")
             .HelpTheCmd(oc, play, this, Owner)
-            .WithHitCount(DynamicVars.Repeat.IntValue)
+            .WithHitCount(DynamicVars.HitCount.IntValue)
             .Execute(choiceContext);
         await PowerCmd.Apply<CounterPower>(choiceContext, oc, base.DynamicVars["CounterPower"].BaseValue, oc, this);
     }

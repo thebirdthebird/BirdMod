@@ -19,7 +19,7 @@ public class OblivionWing() : BirdModCard(2,
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new DamageVar(7, ValueProp.Move),
-        new RepeatVar(2),
+        new HitCountVar(2),
         new PowerVar<VimPower>(7m)
     ];
     
@@ -43,7 +43,7 @@ public class OblivionWing() : BirdModCard(2,
                 .FromCard(this, play)
                 .TargetingAllOpponents(CombatState)
                 .WithHitFx("vfx/vfx_shiv_throw", "res://BirdMod/sounds/snd_knight_cut.wav")
-                .WithHitCount(DynamicVars.Repeat.IntValue)
+                .WithHitCount(DynamicVars.HitCount.IntValue)
                 .Execute(choiceContext))
             .Results
             .SelectMany(r => r)

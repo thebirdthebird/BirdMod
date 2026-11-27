@@ -21,7 +21,7 @@ public class TearToShreds() : BirdModCard(1,
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new DamageVar(4, ValueProp.Move),
-        new RepeatVar(4),
+        new HitCountVar(4),
         // new PowerVar<DarkShacklesPower>(9m)
         new PowerVar<CounterAllPower>(10m)
     ];
@@ -46,7 +46,7 @@ public class TearToShreds() : BirdModCard(1,
         await DamageCmd.Attack(this.DynamicVars.Damage.BaseValue)
             .WithHitFx("vfx/vfx_attack_slash")
             .HelpTheCmd(oc, play, this, Owner)
-            .WithHitCount(DynamicVars.Repeat.IntValue)
+            .WithHitCount(DynamicVars.HitCount.IntValue)
             .Execute(choiceContext);
         await PowerCmd.Apply<CounterAllPower>(choiceContext, oc, base.DynamicVars["CounterAllPower"].BaseValue, oc, this);
         // await PowerCmd.Apply<TearToShredsPower>(choiceContext, play?.Target  == null ? oc.CombatState.GetOpponentsOf(oc) : [play.Target], this.DynamicVars["DarkShacklesPower"].BaseValue, oc, (CardModel)this);
@@ -55,7 +55,7 @@ public class TearToShreds() : BirdModCard(1,
     protected override void OnUpgrade()
     {
         base.DynamicVars.Damage.UpgradeValueBy(1m);
-        // base.DynamicVars.Repeat.UpgradeValueBy(3m);
+        // base.DynamicVars.HitCount.UpgradeValueBy(3m);
         // base.DynamicVars["DarkShacklesPower"].UpgradeValueBy(6m);
         base.DynamicVars["CounterAllPower"].UpgradeValueBy(6m);
     }

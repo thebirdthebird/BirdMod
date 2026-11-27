@@ -19,7 +19,7 @@ public class Swipe() : BirdModCard(1, CardType.Attack,
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new DamageVar(6, ValueProp.Move),
-        new RepeatVar(1)
+        new HitCountVar(1)
     ];
     
     protected override bool ShouldGlowGoldInternal => this.Owner.Creature.HasPower<VimPower>();
@@ -41,7 +41,7 @@ public class Swipe() : BirdModCard(1, CardType.Attack,
         int num = 1;
         if (oc.HasPower<VimPower>())
         {
-            num += DynamicVars.Repeat.IntValue; 
+            num += DynamicVars.HitCount.IntValue; 
         }
         if (CombatState == null) return;
         var cmd = DamageCmd.Attack(this.DynamicVars.Damage.BaseValue)

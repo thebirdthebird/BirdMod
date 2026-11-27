@@ -98,8 +98,23 @@
   "BIRDMOD-low.1": "[outline_size=8][outline_color=white][color=#000000][shake rate=40.0 level=20 connected=0]N-No, please, no![/shake][/color][/outline_color][/outline_size]",
   "BIRDMOD-low.2": "[outline_size=8][outline_color=white][color=#000000][shake rate=40.0 level=20 connected=0]S-Stop! Stop it! Get a-away from me![/shake][/color][/outline_color][/outline_size]",
   "BIRDMOD-low.3": "[outline_size=8][outline_color=white][color=#000000][shake rate=40.0 level=20 connected=0]I-It hurts... s-stop, please...[/shake][/color][/outline_color][/outline_size]",
-  "BIRDMOD-low.4": "[outline_size=8][outline_color=white][color=#000000][shake rate=40.0 level=20 connected=0]Nnnh... I-I can't... hold on... I-I'm so scared...[/shake][/color][/outline_color][/outline_size]"
+  "BIRDMOD-low.4": "[outline_size=8][outline_color=white][color=#000000][shake rate=40.0 level=20 connected=0]Nnnh... I-I can't... hold on... I-I'm so scared...[/shake][/color][/outline_color][/outline_size]",
   
-  
-  
+  "BIRDMOD-r1.1": "[outline_size=8][outline_color=white][color=#000000]...?[/color][/outline_color][/outline_size]",
+  "BIRDMOD-r2.1": "[outline_size=8][outline_color=white][color=#000000]I, uh... what?[/color][/outline_color][/outline_size]",
+  "BIRDMOD-r2.2": "[outline_size=8][outline_color=white][color=#000000]...Am I forgetting something?[/color][/outline_color][/outline_size]",
+  "BIRDMOD-r2.3": "[outline_size=8][outline_color=white][color=#000000]Whuh...?[/color][/outline_color][/outline_size]",
+  "BIRDMOD-r3.1": "[outline_size=8][outline_color=white][color=#000000]...Weird sense of Déjà vu.[/color][/outline_color][/outline_size]",
+  "BIRDMOD-r3.2": "[outline_size=8][outline_color=white][color=#000000]Haven't I been here before?[/color][/outline_color][/outline_size]",
+  "BIRDMOD-r3.3": "[outline_size=8][outline_color=white][color=#000000]Am I going crazy?[/color][/outline_color][/outline_size]",
+  "BIRDMOD-r4.1": "[outline_size=8][outline_color=white][color=#000000]...Wait, no, what? What's happening?[/color][/outline_color][/outline_size]",
+  "BIRDMOD-r4.2": "[outline_size=8][outline_color=white][color=#000000]...Something's off. I... I remember...[/color][/outline_color][/outline_size]",
+  "BIRDMOD-r4.3": "[outline_size=8][outline_color=white][color=#000000]Did... uh... what?[/color][/outline_color][/outline_size]",
+  "BIRDMOD-r5.1": "[outline_size=8][outline_color=white][color=#000000]I've... been here before.[/color][/outline_color][/outline_size]",
+  "BIRDMOD-r5.2": "[outline_size=8][outline_color=white][color=#000000]I-I... wasn't I already fighting?[/color][/outline_color][/outline_size]",
+  "BIRDMOD-r5.3": "[outline_size=8][outline_color=white][color=#000000]I-I was... fighting... wasn't I?[/color][/outline_color][/outline_size]",
+  "BIRDMOD-r6.1": "[outline_size=8][outline_color=white][color=#000000]N-No, I was, already fighting... here...[/color][/outline_color][/outline_size]",
+  "BIRDMOD-r6.2": "[outline_size=8][outline_color=white][color=#000000]W-What's going on? I was... already...[/color][/outline_color][/outline_size]",
+  "BIRDMOD-r6.3": "[outline_size=8][outline_color=white][color=#000000]I-I was... already... here, I...[/color][/outline_color][/outline_size]",
+  "BIRDMOD-r7.1": "[outline_size=8][outline_color=white][color=#000000][shake rate=40.0 level=20 connected=0]...[/shake][/color][/outline_color][/outline_size]"
 }

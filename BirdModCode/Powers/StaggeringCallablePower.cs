@@ -5,8 +5,7 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 
 namespace BirdMod.BirdModCode.Powers;
 
-public abstract class CallablePower() : BirdModPower
+public abstract class StaggeringCallablePower() : BirdModPower
 {
     public abstract Task YouGotCalled(PlayerChoiceContext choiceContext, int hitsThatItLasted, Creature? owner);
-    
 }

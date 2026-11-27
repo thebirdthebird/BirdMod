@@ -22,7 +22,8 @@ public class Overexert() : BirdModCard(1,
     ];
     
     public override IEnumerable<CardKeyword> CanonicalKeywords => [
-        CardKeyword.Retain
+        CardKeyword.Retain,
+        CardKeyword.Exhaust
     ];
     
     protected override IEnumerable<IHoverTip> ExtraHoverTips => IsInCombat 

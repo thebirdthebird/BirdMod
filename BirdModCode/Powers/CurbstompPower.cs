@@ -6,7 +6,7 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 
 namespace BirdMod.BirdModCode.Powers;
 
-public class CurbstompPower() : CallablePower
+public class CurbstompPower() : StaggeringCallablePower
 {
     public override PowerType Type =>
         PowerType.Buff;

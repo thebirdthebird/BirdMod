@@ -132,13 +132,13 @@ public class Spirit() : CustomPetModel(interactable: true)
 			if (c.DynamicVars.Values.OfType<BlockVar>().Any())
 			{
 				intents.Add(new DefendIntent());
-				if (c.DynamicVars.Values.OfType<RepeatVar>().Any())
+				if (c.DynamicVars.Values.OfType<HitCountVar>().Any())
 				{
 					flag = true;
 					/*
 					intents.Add(new DefendIntent());
 					
-					for (int i = 0; i < c.DynamicVars.Repeat.IntValue; i++)
+					for (int i = 0; i < c.DynamicVars.HitCount.IntValue; i++)
 					{
 						intents.Add(new DefendIntent());
 					}
@@ -148,16 +148,16 @@ public class Spirit() : CustomPetModel(interactable: true)
 			}
 			if (c.DynamicVars.Values.OfType<DamageVar>().Any() && !addedIntent)
 			{
-				if (c.DynamicVars.Values.OfType<RepeatVar>().Any() && !flag)
+				if (c.DynamicVars.Values.OfType<HitCountVar>().Any() && !flag)
 				{
 					if (c is ConfidentStrike && (this.Creature.HasPower<CounterPower>() || Creature.HasPower<CounterAllPower>()))
 					{
 						intents.Add(new MultiAttackIntent(c.DynamicVars.Damage.IntValue,
-							1 + c.DynamicVars.Repeat.IntValue));
+							1 + c.DynamicVars.HitCount.IntValue));
 					}
 					else
 					{
-						intents.Add(new MultiAttackIntent(c.DynamicVars.Damage.IntValue, c.DynamicVars.Repeat.IntValue));
+						intents.Add(new MultiAttackIntent(c.DynamicVars.Damage.IntValue, c.DynamicVars.HitCount.IntValue));
 					}
 				}
 				else

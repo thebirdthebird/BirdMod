@@ -17,7 +17,7 @@ public class WingStrike() : BirdModCard(2,
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new DamageVar(8, ValueProp.Move),
-        new RepeatVar(2),
+        new HitCountVar(2),
         new IntVar("StaggeringHits", 5m)
     ];
     protected override HashSet<CardTag> CanonicalTags => new HashSet<CardTag> { CardTag.Strike };
@@ -43,7 +43,7 @@ public class WingStrike() : BirdModCard(2,
         var dmg = await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
             .WithHitFx("vfx/vfx_attack_slash")
             .HelpTheCmd(oc, play, this, Owner)
-            .WithHitCount(DynamicVars.Repeat.IntValue)
+            .WithHitCount(DynamicVars.HitCount.IntValue)
             .Execute(choiceContext);
         var i = dmg.Results
             .SelectMany(

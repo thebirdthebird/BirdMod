@@ -37,7 +37,7 @@ public class TalonOutburst() : BirdModCard(2,
     
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new DamageVar(3m, ValueProp.Move),
-        new RepeatVar(3),
+        new HitCountVar(3),
         new DynamicVar("Increase", 3m),
     ];
 
@@ -50,7 +50,7 @@ public class TalonOutburst() : BirdModCard(2,
             .FromCard(this, play)
             .Targeting(play.Target)
             .WithHitFx("vfx/vfx_scratch", "res://BirdMod/sounds/snd_knight_cut.wav")
-            .WithHitCount(this.DynamicVars.Repeat.IntValue)
+            .WithHitCount(this.DynamicVars.HitCount.IntValue)
             .Execute(choiceContext);
         if (Owner != null) TalonScaling.ScaleDamage((int)DynamicVars["Increase"].BaseValue, this.Owner.PlayerCombatState);
         
@@ -68,7 +68,7 @@ public class TalonOutburst() : BirdModCard(2,
     
     public void BuffFromTalonPlay(decimal extraHits)
     {
-        RepeatVar repeat = this.DynamicVars.Repeat;
+        HitCountVar repeat = this.DynamicVars.HitCount;
         repeat.BaseValue += extraHits;
         ExtraDamageFromTalon += extraHits;
     }
@@ -76,7 +76,7 @@ public class TalonOutburst() : BirdModCard(2,
     protected override void OnUpgrade()
     {
         base.DynamicVars.Damage.UpgradeValueBy(1m);
-        base.DynamicVars.Repeat.UpgradeValueBy(1m);
+        base.DynamicVars.HitCount.UpgradeValueBy(1m);
         base.DynamicVars["Increase"].UpgradeValueBy(1m);
     }
 }

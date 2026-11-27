@@ -38,6 +38,6 @@ public class Counter() : BirdModCard(1,
 
     protected override void OnUpgrade()
     {
-        base.DynamicVars["CounterPower"].UpgradeValueBy(7m);
+        base.DynamicVars["CounterPower"].UpgradeValueBy(4m);
     }
 }

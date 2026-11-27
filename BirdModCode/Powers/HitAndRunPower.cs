@@ -6,7 +6,7 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 
 namespace BirdMod.BirdModCode.Powers;
 
-public class HitAndRunPower() : CallablePower
+public class HitAndRunPower() : StaggeringCallablePower
 {
     public override PowerType Type =>
         PowerType.Buff;

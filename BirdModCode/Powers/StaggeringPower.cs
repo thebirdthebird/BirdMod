@@ -93,7 +93,7 @@ public class StaggeringPower() : BirdModPower, IHasSecondAmount
 		ModAudio.PlaySound(new ModSound("res://BirdMod/sounds/snd_rudebuster_hit.wav"), 0f, 1f, 0f, pitch);
 		// ReSharper disable once ConditionIsAlwaysTrueOrFalseAccordingToNullableAPIContract
 		await CreatureCmd.Damage(choiceContext, this.Owner, new DamageVar(this.Amount, ValueProp.Unpowered), this.Applier.IsDead? null! : this.Applier);
-		var callablePowers = Applier.Powers.OfType<CallablePower>().ToList();
+		var callablePowers = Applier.Powers.OfType<StaggeringCallablePower>().ToList();
 		foreach(var p in callablePowers) { await p.YouGotCalled(choiceContext, HitsLasted, this.Owner); }
 		ThisOneHandlesTheStaggeringPowerSoundsByTrackingDets.IncDets();
 		if (this.Amount != 0) { await PowerCmd.Remove(this); }

@@ -13,13 +13,13 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace BirdMod.BirdModCode.Cards;
 
-public class Lunge() : BirdModCard(1, CardType.Attack,
+public class Lunge() : BirdModCard(2, CardType.Attack,
     CardRarity.Common, TargetType.AnyEnemy)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(8, ValueProp.Move),
-        new PowerVar<StaggeringPower>(6m),
-        new IntVar("StaggeringHits", 3m)
+        new PowerVar<StaggeringPower>(15m),
+        new IntVar("StaggeringHits", 3m),
+        new CardsVar(3)
     ];
     
     protected override IEnumerable<IHoverTip> ExtraHoverTips => IsInCombat
@@ -39,20 +39,17 @@ public class Lunge() : BirdModCard(1, CardType.Attack,
         if (play != null)
             if (play.Target == null)
                 return;
-        await DamageCmd.Attack(this.DynamicVars.Damage.BaseValue)
-                .WithHitFx("vfx/vfx_attack_slash")
-                .HelpTheCmd(oc, play, this, Owner)
-                .Execute(choiceContext);
-        
         var staggering = await PowerCmd.Apply<StaggeringPower>(choiceContext, play?.Target == null ? oc.CombatState.GetOpponentsOf(oc) : [play.Target], this.DynamicVars["StaggeringPower"].BaseValue, oc, this, false);
         foreach (var pain in staggering)
         {
             pain.SetHits(this.DynamicVars["StaggeringHits"].IntValue);
         }
+        if (Owner != null) await CardPileCmd.Draw(choiceContext, DynamicVars.Cards.BaseValue, Owner);
     }
 
     protected override void OnUpgrade()
     {
-        base.DynamicVars.Damage.UpgradeValueBy(3m);
+        base.DynamicVars["StaggeringPower"].UpgradeValueBy(5m);
+        base.DynamicVars.Cards.UpgradeValueBy(1);
     }
 }

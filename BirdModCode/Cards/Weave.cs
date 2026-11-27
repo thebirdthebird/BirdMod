@@ -49,7 +49,7 @@ public class Weave() : BirdModCard(2,
     protected override void OnUpgrade()
     {
         // this.AddKeyword(CardKeyword.Retain);
-        DynamicVars.Block.UpgradeValueBy(2m);
+        DynamicVars.Block.UpgradeValueBy(1m);
         DynamicVars["VimPower"].UpgradeValueBy(1m);
     }
 }

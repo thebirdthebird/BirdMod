@@ -19,7 +19,7 @@ public class LetLoose() : BirdModCard(0,
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new DamageVar(3, ValueProp.Move),
-        new RepeatVar(2),
+        new HitCountVar(2),
         /*
         new PowerVar<StaggeringPower>(5m),
         new IntVar("StaggeringHits", 3m)
@@ -46,7 +46,7 @@ public class LetLoose() : BirdModCard(0,
         await DamageCmd.Attack(this.DynamicVars.Damage.BaseValue)
             .WithHitFx("vfx/vfx_attack_slash")
             .HelpTheCmd(oc, play, this, Owner)
-            .WithHitCount(DynamicVars.Repeat.IntValue)
+            .WithHitCount(DynamicVars.HitCount.IntValue)
             .Execute(choiceContext);
         /*
         StaggeringPower? staggering = await PowerCmd.Apply<StaggeringPower>(choiceContext, oc, this.DynamicVars["StaggeringPower"].BaseValue, oc, this, false);

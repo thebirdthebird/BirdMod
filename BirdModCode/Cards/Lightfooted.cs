@@ -16,7 +16,7 @@ public class Lightfooted() : BirdModCard(2,
     TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new PowerVar<LightfootedPower>(2m)
+        new PowerVar<LightfootedPower>(1m)
     ];
     
     protected override IEnumerable<IHoverTip> ExtraHoverTips => IsInCombat 
@@ -39,6 +39,7 @@ public class Lightfooted() : BirdModCard(2,
 
     protected override void OnUpgrade()
     {
-        base.EnergyCost.UpgradeBy(-1);
+        // base.EnergyCost.UpgradeBy(-1);
+        base.DynamicVars["LightfootedPower"].UpgradeValueBy(1m);
     }
 }

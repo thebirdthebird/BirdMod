@@ -45,7 +45,14 @@ public class CounterAllPower() : BirdModPower
             await ritual.Called(choiceContext);
         }
         */
-        await PowerCmd.Remove((PowerModel)this);
+        if (Owner.HasPower<BracingPower>())
+        {
+            await PowerCmd.Decrement(Owner.GetPower<BracingPower>()!);
+        }
+        else
+        {
+            await PowerCmd.Remove((PowerModel)this);
+        }
     }   
     
 }

@@ -18,8 +18,8 @@ public class Nyoom() : BirdModCard(1, CardType.Attack,
     CardRarity.Uncommon, TargetType.AnyEnemy)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(4, ValueProp.Move),
-        new BlockVar(4, ValueProp.Move),
+        new DamageVar(6, ValueProp.Move),
+        new BlockVar(6, ValueProp.Move),
         new PowerVar<DexterityPower>(2m)
     ];
     
@@ -50,8 +50,8 @@ public class Nyoom() : BirdModCard(1, CardType.Attack,
     
     protected override void OnUpgrade()
     {
-        base.DynamicVars.Damage.UpgradeValueBy(2m);
-        base.DynamicVars.Block.UpgradeValueBy(2m);
-        base.DynamicVars["DexterityPower"].UpgradeValueBy(1m);
+        base.DynamicVars.Damage.UpgradeValueBy(1m);
+        base.DynamicVars.Block.UpgradeValueBy(1m);
+        base.DynamicVars["DexterityPower"].UpgradeValueBy(2m);
     }
 }

@@ -18,7 +18,7 @@ public class TripUp() : BirdModCard(1, CardType.Attack,
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new DamageVar(2, ValueProp.Move),
-        new RepeatVar(2),
+        new HitCountVar(2),
         new PowerVar<CounterPower>(4m),
         new PowerVar<StaggeringPower>(8m),
         new IntVar("StaggeringHits", 4m)
@@ -46,7 +46,7 @@ public class TripUp() : BirdModCard(1, CardType.Attack,
         var dmg = await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
             .WithHitFx("vfx/vfx_attack_slash")
             .HelpTheCmd(oc, play, this, Owner)
-            .WithHitCount(DynamicVars.Repeat.IntValue)
+            .WithHitCount(DynamicVars.HitCount.IntValue)
             .Execute(choiceContext);
         var damageNum = dmg.Results
             .SelectMany(

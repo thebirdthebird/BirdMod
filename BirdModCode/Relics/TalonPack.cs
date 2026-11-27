@@ -16,7 +16,7 @@ public class TalonPack() : BirdModRelic
         RelicRarity.Shop;
     
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new IntVar("Adroit", 2m)
+        new IntVar("Adroit", 4m)
     ];
     
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>

@@ -11,7 +11,7 @@ using MegaCrit.Sts2.Core.Models.Enchantments;
 
 namespace BirdMod.BirdModCode.Cards;
 
-public class GoFeral() : BirdModCard(3,
+public class GoFeral() : BirdModCard(2,
     CardType.Power, CardRarity.Rare,
     TargetType.Self)
 {

@@ -1,6 +1,4 @@
-﻿using BaseLib.Utils;
-using BirdMod.BirdModCode.Cards;
-using BirdMod.BirdModCode.Extensions;
+﻿using BirdMod.BirdModCode.Extensions;
 using BirdMod.BirdModCode.Powers;
 using Godot;
 using MegaCrit.Sts2.Core.Commands;
@@ -25,20 +23,23 @@ public class FeatherDance() : BirdModCard(2,
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new DamageVar(12, ValueProp.Move),
-        new PowerVar<WeakPower>(1m),
-        new PowerVar<DexterityPower>(4m)
+        // new PowerVar<WeakPower>(1m),
+        new PowerVar<FeatherDanceStrPower>(6m)
+        // new PowerVar<DexterityPower>(4m)
     ];
     
     protected override IEnumerable<IHoverTip> ExtraHoverTips => IsInCombat
         ?
         [
-            HoverTipFactory.FromPower<WeakPower>(),
-            HoverTipFactory.FromPower<DexterityPower>()
+            HoverTipFactory.FromPower<StrengthPower>()
+            // HoverTipFactory.FromPower<WeakPower>(),
+            // HoverTipFactory.FromPower<DexterityPower>()
         ] :
     [
         new HoverTip(new LocString("cards", "BIRDMOD-FEATHER_DANCE.flavor")),
-        HoverTipFactory.FromPower<WeakPower>(),
-        HoverTipFactory.FromPower<DexterityPower>()
+        HoverTipFactory.FromPower<StrengthPower>()
+        // HoverTipFactory.FromPower<WeakPower>(),
+        // HoverTipFactory.FromPower<DexterityPower>()
     ];
 
     public override async Task SuperPlay(
@@ -55,20 +56,22 @@ public class FeatherDance() : BirdModCard(2,
         var cmd = DamageCmd.Attack(this.DynamicVars.Damage.BaseValue)
             .WithHitFx("vfx/vfx_attack_slash")
             .HelpTheCmd(oc, play, this, Owner);
-        //.WithHitCount(DynamicVars.Repeat.IntValue);
+        //.WithHitCount(DynamicVars.HitCount.IntValue);
         if (!oc.IsMonster) cmd.TargetingAllOpponents(CombatState);
         await cmd.Execute(choiceContext);
         foreach (Creature hittableEnemy in this.CombatState.GetOpponentsOf(oc))
         {
-            await PowerCmd.Apply<WeakPower>(choiceContext, hittableEnemy, this.DynamicVars["WeakPower"].BaseValue, oc, (CardModel)this);
+            // await PowerCmd.Apply<WeakPower>(choiceContext, hittableEnemy, this.DynamicVars["WeakPower"].BaseValue, oc, (CardModel)this);
+            await PowerCmd.Apply<FeatherDanceStrPower>(choiceContext, hittableEnemy, this.DynamicVars["FeatherDanceStrPower"].BaseValue, oc, (CardModel)this);
         }
-        await PowerCmd.Apply<FeatherDancePower>(choiceContext, oc, base.DynamicVars["DexterityPower"].BaseValue, oc, this);
+        // await PowerCmd.Apply<FeatherDancePower>(choiceContext, oc, base.DynamicVars["DexterityPower"].BaseValue, oc, this);
     }
 
     protected override void OnUpgrade()
     {
         base.DynamicVars.Damage.UpgradeValueBy(4m);
-        base.DynamicVars["WeakPower"].UpgradeValueBy(1m);
-        base.DynamicVars["DexterityPower"].UpgradeValueBy(1m);
+        base.DynamicVars["FeatherDanceStrPower"].UpgradeValueBy(4m);
+        // base.DynamicVars["WeakPower"].UpgradeValueBy(1m);
+        // base.DynamicVars["DexterityPower"].UpgradeValueBy(1m);
     }
 }

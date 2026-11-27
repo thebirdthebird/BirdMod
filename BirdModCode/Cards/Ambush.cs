@@ -25,7 +25,7 @@ public class Ambush() : BirdModCard(1, CardType.Attack,
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
         // .. MakeCalculatedDamage(0, (card, target) => card.Owner.Creature.GetPowerAmount<CounterPower>() + card.Owner.Creature.GetPowerAmount<CounterAllPower>())
-        .. MakeCalculatedDamage(0, Bonus)
+        .. MakeCalculatedDamage(6, Bonus, 3)
     ];
     
     private static decimal Bonus(CardModel card, Creature? target)
@@ -38,7 +38,7 @@ public class Ambush() : BirdModCard(1, CardType.Attack,
 
         Creature ownerCreature = ambush.CalculationOwner;
         //do logic here
-        return ownerCreature.GetPowerAmount<CounterPower>() + ownerCreature.GetPowerAmount<CounterAllPower>();
+        return (ownerCreature.GetPowerAmount<CounterPower>() + ownerCreature.GetPowerAmount<CounterAllPower>());
     }
     
     protected override IEnumerable<IHoverTip> ExtraHoverTips => IsInCombat
@@ -69,6 +69,7 @@ public class Ambush() : BirdModCard(1, CardType.Attack,
 
     protected override void OnUpgrade()
     {
+        base.DynamicVars.CalculationBase.UpgradeValueBy(2m);
         base.EnergyCost.UpgradeBy(-1);
     }
 }

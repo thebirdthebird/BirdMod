@@ -20,7 +20,7 @@ public class Cut() : BirdModCard(2, CardType.Attack,
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new DamageVar(3, ValueProp.Move),
-        new RepeatVar(3),
+        new HitCountVar(3),
     ];
     
     protected override IEnumerable<IHoverTip> ExtraHoverTips => IsInCombat
@@ -43,7 +43,7 @@ public class Cut() : BirdModCard(2, CardType.Attack,
         var dmg = await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
             .WithHitFx("vfx/vfx_attack_slash")
             .HelpTheCmd(oc, play, this, Owner)
-            .WithHitCount(DynamicVars.Repeat.IntValue)
+            .WithHitCount(DynamicVars.HitCount.IntValue)
             .Execute(choiceContext);
         var i = dmg.Results
             .SelectMany(

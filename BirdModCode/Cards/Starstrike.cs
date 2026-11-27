@@ -19,7 +19,7 @@ public class Starstrike() : BirdModCard(2,
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new DamageVar(6, ValueProp.Move),
-        new RepeatVar(4),
+        new HitCountVar(4),
     ];
     
     protected override bool ShouldGlowGoldInternal => this.Owner.Creature.HasPower<CounterPower>() || Owner.Creature.HasPower<CounterAllPower>();
@@ -50,7 +50,7 @@ public class Starstrike() : BirdModCard(2,
                 .FromCard(this, play)
                 .TargetingAllOpponents(CombatState)
                 .WithHitFx("vfx/vfx_attack_slash")
-                .WithHitCount(DynamicVars.Repeat.IntValue)
+                .WithHitCount(DynamicVars.HitCount.IntValue)
                 .Execute(choiceContext);
             // await PowerCmd.Apply<DodgePower>(choiceContext, base.Owner.Creature, -1, base.Owner.Creature, this);
         }
@@ -59,13 +59,13 @@ public class Starstrike() : BirdModCard(2,
             await DamageCmd.Attack(this.DynamicVars.Damage.BaseValue)
                 .WithHitFx("vfx/vfx_attack_slash")
                 .HelpTheCmd(oc, play, this, Owner)
-                .WithHitCount(DynamicVars.Repeat.IntValue)
+                .WithHitCount(DynamicVars.HitCount.IntValue)
                 .Execute(choiceContext);
         }
     }
 
     protected override void OnUpgrade()
     {
-        base.DynamicVars.Repeat.UpgradeValueBy(1m);
+        base.DynamicVars.HitCount.UpgradeValueBy(1m);
     }
 }

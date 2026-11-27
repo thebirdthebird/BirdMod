@@ -14,7 +14,7 @@ public class Flurry() : BirdModCard(1, CardType.Attack,
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new DamageVar(4, ValueProp.Move),
-        new RepeatVar(2),
+        new HitCountVar(2),
     ];
 
     public override async Task SuperPlay(
@@ -25,13 +25,13 @@ public class Flurry() : BirdModCard(1, CardType.Attack,
         var cmd = DamageCmd.Attack(this.DynamicVars.Damage.BaseValue)
             .WithHitFx("vfx/vfx_attack_slash")
             .HelpTheCmd(oc, play, this, Owner)
-            .WithHitCount(DynamicVars.Repeat.IntValue);
+            .WithHitCount(DynamicVars.HitCount.IntValue);
         if (!oc.IsMonster) cmd.TargetingAllOpponents(CombatState);
         await cmd.Execute(choiceContext);
     }
 
     protected override void OnUpgrade()
     {
-        base.DynamicVars.Repeat.UpgradeValueBy(1m);
+        base.DynamicVars.HitCount.UpgradeValueBy(1m);
     }
 }

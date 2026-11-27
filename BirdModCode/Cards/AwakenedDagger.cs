@@ -22,7 +22,7 @@ public class AwakenedDagger() : BirdModCard(1,
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new DamageVar(15, ValueProp.Move),
-        new PowerVar<StrengthPower>(1m)
+        new PowerVar<StrengthPower>(2m)
     ];
     public override bool CanBeGeneratedInCombat => false;
     

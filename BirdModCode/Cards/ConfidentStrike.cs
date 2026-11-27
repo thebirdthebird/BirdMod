@@ -22,38 +22,41 @@ public class ConfidentStrike() : BirdModCard(1,
 {
     protected override HashSet<CardTag> CanonicalTags => new HashSet<CardTag> { CardTag.Strike };
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(9, ValueProp.Move),
-        new RepeatVar(1)
+        new DamageVar(4, ValueProp.Move),
+        new HitCountVar(2),
+        new CardsVar(1)
     ];
-
-    protected override bool ShouldGlowGoldInternal => this.Owner.Creature.HasPower<VigorPower>();
     
     protected override IEnumerable<IHoverTip> ExtraHoverTips => IsInCombat
         ?
         [
-            HoverTipFactory.FromPower<VigorPower>()
+            // HoverTipFactory.FromPower<VigorPower>()
         ] :
     [
         new HoverTip(new LocString("cards", "BIRDMOD-CONFIDENT_STRIKE.flavor")),
         new HoverTip(new LocString("cards", "BIRDMOD-CONFIDENT_STRIKE.credits")),
-        HoverTipFactory.FromPower<VigorPower>()
+        // HoverTipFactory.FromPower<VigorPower>()
     ];
 
     public override async Task SuperPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play, Creature oc)
     {
+        /*
         int num = 1;
         if (oc.HasPower<VigorPower>())
-            num += DynamicVars.Repeat.IntValue;
+            num += DynamicVars.HitCount.IntValue;
+        */
         if (play != null)
             if (play.Target == null)
                 return;
         await DamageCmd.Attack(this.DynamicVars.Damage.BaseValue)
             .WithHitFx("vfx/vfx_attack_slash")
             .HelpTheCmd(oc, play, this, Owner)
-            .WithHitCount(num)
+            .WithHitCount(DynamicVars.HitCount.IntValue)
             .Execute(choiceContext);
+        await PowerCmd.Apply<DrawCardsNextTurnPower>(choiceContext, oc,
+            base.DynamicVars.Cards.BaseValue, oc, this);
     }
 
     protected override void OnUpgrade()

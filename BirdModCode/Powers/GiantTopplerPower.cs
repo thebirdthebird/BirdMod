@@ -7,7 +7,7 @@ using MegaCrit.Sts2.Core.Models.Powers;
 
 namespace BirdMod.BirdModCode.Powers;
 
-public class GiantTopplerPower() : CallablePower
+public class GiantTopplerPower() : StaggeringCallablePower
 {
     public override PowerType Type =>
         PowerType.Buff;

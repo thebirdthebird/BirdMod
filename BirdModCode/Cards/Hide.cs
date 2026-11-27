@@ -41,6 +41,6 @@ public class Hide() : BirdModCard(1, CardType.Skill,
     protected override void OnUpgrade()
     {
         base.DynamicVars.Block.UpgradeValueBy(3m);
-        base.DynamicVars["DexterityPower"].UpgradeValueBy(2m);
+        base.DynamicVars["DexterityPower"].UpgradeValueBy(1m);
     }
 }

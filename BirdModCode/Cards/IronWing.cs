@@ -13,7 +13,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 namespace BirdMod.BirdModCode.Cards;
 
 public class IronWing() : BirdModCard(1,
-    CardType.Attack, CardRarity.Common,
+    CardType.Attack, CardRarity.Event,
     TargetType.AnyEnemy)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>

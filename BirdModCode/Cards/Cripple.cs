@@ -16,7 +16,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 namespace BirdMod.BirdModCode.Cards;
 
 public class Cripple() : BirdModCard(2, CardType.Attack,
-    CardRarity.Common, TargetType.AnyEnemy)
+    CardRarity.Event, TargetType.AnyEnemy)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new DamageVar(6, ValueProp.Move),

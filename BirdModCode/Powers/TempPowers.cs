@@ -29,3 +29,4 @@ public class CurbstompStrPower() : CustomTemporaryPowerModelWrapper<CurbstompPow
 public class PlatonicKissPower() : CustomTemporaryPowerModelWrapper<PlatonicKiss, DexterityPower> { }
 public class StormfrontDexPower() : CustomTemporaryPowerModelWrapper<StormfrontPower, DexterityPower> { }
 public class FeatherPower() : CustomTemporaryPowerModelWrapper<Feather, DexterityPower> { }
+public class FeatherDanceStrPower() : CustomTemporaryPowerModelWrapper<FeatherDance, StrengthPower> { protected override bool InvertInternalPowerAmount => true; }

@@ -42,7 +42,7 @@ public class Slide() : BirdModCard(1, CardType.Attack,
         var cmd = DamageCmd.Attack(this.DynamicVars.Damage.BaseValue)
             .WithHitFx("vfx/vfx_attack_slash")
             .HelpTheCmd(oc, play, this, Owner);
-            //.WithHitCount(DynamicVars.Repeat.IntValue);
+            //.WithHitCount(DynamicVars.HitCount.IntValue);
         if (!oc.IsMonster) cmd.TargetingAllOpponents(CombatState);
         await cmd.Execute(choiceContext);
         foreach (Creature hittableEnemy in this.CombatState.GetOpponentsOf(oc))

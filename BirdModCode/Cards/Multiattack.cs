@@ -22,7 +22,7 @@ public class Multiattack() : BirdModCard(1,
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
         new DamageVar(3, ValueProp.Move),
-        new RepeatVar(3),
+        new HitCountVar(3),
         new IntVar("HitsIfCounter", 1)
     ];
     
@@ -45,7 +45,7 @@ public class Multiattack() : BirdModCard(1,
         CardPlay play, Creature oc)
     {
         CalculationOwner = oc;
-        int num = DynamicVars.Repeat.IntValue;
+        int num = DynamicVars.HitCount.IntValue;
         if (play != null)
             if (play.Target == null)
                 return;

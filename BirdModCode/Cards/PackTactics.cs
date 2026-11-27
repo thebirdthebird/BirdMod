@@ -17,6 +17,10 @@ public class PackTactics() : BirdModCard(3,
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new CardsVar(1)
     ];
+    
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [
+        CardKeyword.Ethereal,
+    ];
 
     public override async Task SuperPlay(
         PlayerChoiceContext choiceContext,
@@ -38,6 +42,6 @@ public class PackTactics() : BirdModCard(3,
 
     protected override void OnUpgrade()
     {
-        base.EnergyCost.UpgradeBy(-1);
+        this.RemoveKeyword(CardKeyword.Ethereal);
     }
 }

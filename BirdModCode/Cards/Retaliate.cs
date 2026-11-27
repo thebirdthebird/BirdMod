@@ -12,7 +12,7 @@ using MegaCrit.Sts2.Core.Models.Powers;
 namespace BirdMod.BirdModCode.Cards;
 
 public class Retaliate() : BirdModCard(1,
-    CardType.Power, CardRarity.Uncommon,
+    CardType.Power, CardRarity.Event,
     TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [

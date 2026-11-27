@@ -8,7 +8,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace BirdMod.BirdModCode.Powers;
 
-public class HighGroundPower() : CallablePower
+public class HighGroundPower() : StaggeringCallablePower
 {
     public override PowerType Type =>
         PowerType.Buff;
