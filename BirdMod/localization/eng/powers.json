@@ -20,7 +20,7 @@
   "BIRDMOD-COUNTER_POWER.title": "Counter",
   
   "BIRDMOD-AWAIT_POWER.description": "At the start of your turn, gain [gold]Counter[/gold] equal to unused [gold]Block[/gold].",
-  "BIRDMOD-AWAIT_POWER.smartDescription": "At the start of your turn{Amount:plural:| for {} turns}, gain [gold]Counter[/gold] equal to unused [gold]Block[/gold].",
+  "BIRDMOD-AWAIT_POWER.smartDescription": "At the start of your turn{Amount:plural:| for [blue]{}[/blue] turns}, gain [gold]Counter[/gold] equal to unused [gold]Block[/gold].",
   "BIRDMOD-AWAIT_POWER.title": "Await",
   
   "BIRDMOD-READYING_POWER.description": "Gain [gold]Counter[/gold] equal to stack amount at the start of your turn.",
@@ -40,11 +40,11 @@
   "BIRDMOD-PACK_TACTICS_POWER.title": "Pack Tactics",
   
   "BIRDMOD-STANCED_POWER.description": "Whenever you gain [gold]Counter[/gold], gain [gold]Block[/gold].",
-  "BIRDMOD-STANCED_POWER.smartDescription": "Whenever you gain [gold]Counter[/gold], gain {Amount} [gold]Block[/gold].",
+  "BIRDMOD-STANCED_POWER.smartDescription": "Whenever you gain [gold]Counter[/gold], gain [blue]{Amount}[/blue] [gold]Block[/gold].",
   "BIRDMOD-STANCED_POWER.title": "Stanced",
   
   "BIRDMOD-DRAW_LESS_NEXT_TURN_POWER.description": "Draw less cards next turn.",
-  "BIRDMOD-DRAW_LESS_NEXT_TURN_POWER.smartDescription": "Draw {Amount} less {Amount:plural:card|cards} next turn.",
+  "BIRDMOD-DRAW_LESS_NEXT_TURN_POWER.smartDescription": "Draw [blue]{Amount}[/blue] less {Amount:plural:card|cards} next turn.",
   "BIRDMOD-DRAW_LESS_NEXT_TURN_POWER.title": "Draw Reduction",
   
   "BIRDMOD-VIM_POWER.description": "Increases [gold]Block[/gold] gained from your next [gold]Block[/gold] card.\n[font_size=14][i][color=#909090]Vim Art by @.erebys[/color][/i][/font_size]",
@@ -68,11 +68,11 @@
   "BIRDMOD-MOMENTUM_POWER.title": "Momentum",
   
   "BIRDMOD-FOREORDAIN_POWER.description": "In 3 turns, gain [blue]99[/blue] [gold]Dodge[/gold].",
-  "BIRDMOD-FOREORDAIN_POWER.smartDescription": "In {Amount} {Amount:plural:turn|turns}, gain [blue]99[/blue] [gold]Dodge[/gold].",
+  "BIRDMOD-FOREORDAIN_POWER.smartDescription": "In [blue]{Amount}[/blue] {Amount:plural:turn|turns}, gain [blue]99[/blue] [gold]Dodge[/gold].",
   "BIRDMOD-FOREORDAIN_POWER.title": "Foreordain",
 
   "BIRDMOD-UPGRADED_FOREORDAIN_POWER.description": "In 3 turns, gain [gold]Intangible[/gold]",
-  "BIRDMOD-UPGRADED_FOREORDAIN_POWER.smartDescription": "In {Amount} {Amount:plural:turn|turns}, gain [gold]Intangible[/gold].",
+  "BIRDMOD-UPGRADED_FOREORDAIN_POWER.smartDescription": "In [blue]{Amount}[/blue] {Amount:plural:turn|turns}, gain [gold]Intangible[/gold].",
   "BIRDMOD-UPGRADED_FOREORDAIN_POWER.title": "Foreordain+",
   
   "BIRDMOD-HARNESSING_ENERGY_POWER.description": "At the start of your turn, gain {energyPrefix:energyIcons(1)} and increase this gain by [blue]1[/blue].",
@@ -92,19 +92,19 @@
   "BIRDMOD-LIGHTFOOTED_POWER.title": "Lightfooted",
 
   "BIRDMOD-HIGH_GROUND_POWER.description": "After [gold]Staggering[/gold] is triggered, gain [gold]Block[/gold].",
-  "BIRDMOD-HIGH_GROUND_POWER.smartDescription": "After [gold]Staggering[/gold] is triggered, gain {Amount} [gold]Block[/gold].",
+  "BIRDMOD-HIGH_GROUND_POWER.smartDescription": "After [gold]Staggering[/gold] is triggered, gain [blue]{Amount}[/blue] [gold]Block[/gold].",
   "BIRDMOD-HIGH_GROUND_POWER.title": "High Ground",
 
-  "BIRDMOD-GLIDING_POWER.description": "Take half damage from attacks for {Amount} {Amount:plural:turn|turns}.",
-  "BIRDMOD-GLIDING_POWER.smartDescription": "Take half damage from attacks for {Amount} {Amount:plural:turn|turns}.",
+  "BIRDMOD-GLIDING_POWER.description": "Take half damage from attacks.",
+  "BIRDMOD-GLIDING_POWER.smartDescription": "Take half damage from attacks for [blue]{Amount}[/blue] {Amount:plural:turn|turns}.",
   "BIRDMOD-GLIDING_POWER.title": "Gliding",
   
   "BIRDMOD-TAILWIND_POWER.description": "After [gold]Staggering[/gold] is triggered, draw a card.",
-  "BIRDMOD-TAILWIND_POWER.smartDescription": "After [gold]Staggering[/gold] is triggered, draw {Amount} {Amount:plural:card|cards}.",
+  "BIRDMOD-TAILWIND_POWER.smartDescription": "After [gold]Staggering[/gold] is triggered, draw [blue]{Amount}[/blue] {Amount:plural:card|cards}.",
   "BIRDMOD-TAILWIND_POWER.title": "Tailwind",
 
   "BIRDMOD-SETUP_POWER.description": "After [gold]Staggering[/gold] is triggered, gain [gold]Counter[/gold] that hits ALL enemies.",
-  "BIRDMOD-SETUP_POWER.smartDescription": "After [gold]Staggering[/gold] is triggered, gain {Amount} [gold]Counter[/gold] that hits ALL enemies.",
+  "BIRDMOD-SETUP_POWER.smartDescription": "After [gold]Staggering[/gold] is triggered, gain [blue]{Amount}[/blue] [gold]Counter[/gold] that hits ALL enemies.",
   "BIRDMOD-SETUP_POWER.title": "Setup",
 
   "BIRDMOD-CURBSTOMP_POWER.description": "After [gold]Staggering[/gold] is triggered on an enemy, that enemy loses [gold]Strength[/gold].",
@@ -112,11 +112,11 @@
   "BIRDMOD-CURBSTOMP_POWER.title": "Curbstomp",
 
   "BIRDMOD-HIT_AND_RUN_POWER.description": "After [gold]Staggering[/gold] is triggered, gain [gold]Vim[/gold].",
-  "BIRDMOD-HIT_AND_RUN_POWER.smartDescription": "After [gold]Staggering[/gold] is triggered, gain {Amount} [gold]Vim[/gold].",
+  "BIRDMOD-HIT_AND_RUN_POWER.smartDescription": "After [gold]Staggering[/gold] is triggered, gain [blue]{Amount}[/blue] [gold]Vim[/gold].",
   "BIRDMOD-HIT_AND_RUN_POWER.title": "Hit and Run",
 
   "BIRDMOD-GO_FERAL_POWER.description": "At the start of your turn, [gold]Transform[/gold] 1 card in your [gold]Hand[/gold] into a [gold]Feather[/gold] with [gold]Swift[/gold] [blue]1[/blue].",
-  "BIRDMOD-GO_FERAL_POWER.smartDescription": "At the start of your turn, [gold]Transform[/gold] {Amount} {Amount:plural:card|cards} in your [gold]Hand[/gold] into a [gold]Feather[/gold] with [gold]Swift[/gold] [blue]{Amount}[/blue].",
+  "BIRDMOD-GO_FERAL_POWER.smartDescription": "At the start of your turn, [gold]Transform[/gold] [blue]{Amount}[/blue] {Amount:plural:card|cards} in your [gold]Hand[/gold] into a [gold]Feather[/gold] with [gold]Swift[/gold] [blue]{Amount}[/blue].",
   "BIRDMOD-GO_FERAL_POWER.title": "Go Feral",
 
   "BIRDMOD-MIRROR_MOVE_POWER.description": "For the next [blue]1[/blue] card played by an ally, play a copy on the same target. If the target is the player themselves, play the copy on yourself instead.",

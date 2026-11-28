@@ -39,7 +39,7 @@ public class GlidingPower() : BirdModPower
     {
         if (!participants.Contains<Creature>(this.Owner) || this.AmountOnTurnStart == 0)
             return;
-        await PowerCmd.Remove((PowerModel) this);
+        await PowerCmd.Decrement((PowerModel) this);
     }
     
 }
